@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "release_id",
+    "gates",
+    "rollback",
+    "replay"
+  ],
+  "properties": {
+    "release_id": {
+      "type": "string"
+    },
+    "gates": {
+      "type": "object",
+      "required": [
+        "dependency",
+        "security",
+        "permission",
+        "failure_path"
+      ]
+    },
+    "rollback": {
+      "type": "object"
+    },
+    "replay": {
+      "type": "object"
+    }
+  }
+}
