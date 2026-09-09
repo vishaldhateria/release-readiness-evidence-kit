@@ -1,0 +1,35 @@
+{
+  "release_id": "rel-synthetic-042",
+  "organization": "Northstar Labs (fictional)",
+  "gates": {
+    "dependency": {
+      "status": "pass",
+      "evidence": "lockfile reviewed"
+    },
+    "security": {
+      "status": "pass",
+      "evidence": "synthetic SAST clean"
+    },
+    "permission": {
+      "status": "pass",
+      "evidence": "least-privilege diff approved"
+    },
+    "failure_path": {
+      "status": "fail",
+      "evidence": "timeout replay missing"
+    }
+  },
+  "rollback": {
+    "owner": "release-commander",
+    "trigger": "error rate above synthetic threshold",
+    "steps": [
+      "disable feature flag",
+      "restore prior artifact",
+      "replay idempotent events"
+    ]
+  },
+  "replay": {
+    "idempotency_key": "release_id:event_id",
+    "dead_letter_queue": "synthetic-release-dlq"
+  }
+}
